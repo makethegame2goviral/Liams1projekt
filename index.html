@@ -43,7 +43,8 @@ function makeLevel(n){
  for(let i=0;i<Math.floor(n/3)+1;i++){let mx=850+i*(width-1150)/(Math.floor(n/3)+1);moving.push({x:mx,y:ground-210-rand(0,70),w:115,h:18,base:mx,phase:rand(0,6),oldX:mx})}
  for(let i=0;i<12+n%5;i++){let lx=220+i*(width-470)/(11+n%5),ly=ground-55-(i%3)*70;loot.push({x:lx,y:ly,r:9,got:false,phase:rand(0,6)})}
  const boss=n%5===0?{x:width-680,y:ground-86,w:78,h:86,hp:3+Math.floor(n/5),max:3+Math.floor(n/5),dir:-1,alive:true,hit:0}:null;
- return {width,ground,plats,haz,foes,moving,loot,goal:{x:width-135,y:ground-100,w:42,h:100},checkpoint:{x:width*.52,active:false},boss,theme:Math.floor((n-1)/5)};
+ const checkpointX=width*.52;plats.push({x:checkpointX-95,y:ground,w:210,h:130});
+ return {width,ground,plats,haz,foes,moving,loot,goal:{x:width-135,y:ground-100,w:42,h:100},checkpoint:{x:checkpointX,active:false},boss,theme:Math.floor((n-1)/5)};
 }
 function resetPlayer(){p={x:65,y:world.ground-65,w:34,h:55,vx:0,vy:0,ground:false,face:1,attack:0,inv:0,jumps:0,dash:0,dashCool:0,spawn:65};}
 function start(n){clearInputs();level=clamp(n,1,25);world=makeLevel(level);resetPlayer();camera=0;shake=0;particles=[];floating=[];active=true;overlay.style.display='none';hud();sound(600,.12)}
@@ -102,7 +103,7 @@ function draw(){
  for(const m of d.moving){ctx.fillStyle='#d5a74e';ctx.fillRect(m.x,m.y,m.w,m.h);ctx.fillStyle='#fff0a8';ctx.fillRect(m.x,m.y,m.w,5);ctx.fillStyle='#81542d';for(let x=m.x+12;x<m.x+m.w;x+=25)ctx.fillRect(x,m.y+8,4,7)}
  for(const h of d.haz){if(h.type==='spike'){ctx.fillStyle='#eaf3ff';for(let x=0;x<h.w;x+=16){ctx.beginPath();ctx.moveTo(h.x+x,h.y+h.h);ctx.lineTo(h.x+x+8,h.y);ctx.lineTo(h.x+x+16,h.y+h.h);ctx.fill()}}else{ctx.save();ctx.translate(h.x+h.w/2,h.y+h.h/2+Math.sin(frame*.08+h.phase)*4);ctx.rotate(frame*.09);ctx.fillStyle='#b8c5d5';for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(-3,-19,6,38)}ctx.beginPath();ctx.arc(0,0,13,0,7);ctx.fillStyle='#59677b';ctx.fill();ctx.restore()}}
  // checkpoint flag
- ctx.fillStyle='#f6d35c';ctx.fillRect(d.checkpoint.x,d.ground-86,5,86);ctx.fillStyle=d.checkpoint.active?'#4cff9a':'#e85a4e';ctx.beginPath();ctx.moveTo(d.checkpoint.x+5,d.ground-86);ctx.lineTo(d.checkpoint.x+47,d.ground-70);ctx.lineTo(d.checkpoint.x+5,d.ground-53);ctx.fill();
+ ctx.fillStyle='#1d293b';ctx.fillRect(d.checkpoint.x-17,d.ground-13,34,13);ctx.fillStyle=d.checkpoint.active?'#4cff9a':'#e85a4e';ctx.fillRect(d.checkpoint.x-12,d.ground-20,24,7);ctx.fillStyle='#f6d35c';ctx.fillRect(d.checkpoint.x-3,d.ground-30,6,10);ctx.fillStyle='#fff0a8';ctx.fillRect(d.checkpoint.x-1,d.ground-28,2,5);
  // coins
  for(const c of d.loot)if(!c.got){let y=c.y+Math.sin(c.phase)*5;ctx.fillStyle='#ffbf32';ctx.beginPath();ctx.ellipse(c.x,y,8,11,Math.sin(c.phase)*.2,0,7);ctx.fill();ctx.strokeStyle='#fff0a0';ctx.lineWidth=2;ctx.stroke()}
  // enemies
