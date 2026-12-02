@@ -70,7 +70,7 @@ function floatText(x,y,s){floating.push({x,y,s,life:55})}
 function hurt(){if(p.inv>0||!active)return;lives--;p.inv=100;p.vy=-8;p.vx=-p.face*5;shake=12;burst(p.x+16,p.y+20,'#ff6262',16);sound(130,.2,'sawtooth');hud();if(lives<=0){panel('OH NEIN!','<p>Der Weg war hart. Dein Checkpoint wartet auf dich!</p>','<button id="retry">NOCHMAL VERSUCHEN</button><button class="secondary" id="menu2">MENÜ</button>');document.querySelector('#retry').onclick=()=>{lives=3;start(level)};document.querySelector('#menu2').onclick=menu}}
 function moveX(o,dx){o.x+=dx;for(const q of world.plats)if(hit(o,q)){if(dx>0)o.x=q.x-o.w;else if(dx<0)o.x=q.x+q.w}}
 function moveY(o,dy){o.y+=dy;o.ground=false;for(const q of [...world.plats,...world.moving])if(hit(o,q)){if(dy>0){o.y=q.y-o.h;o.vy=0;o.ground=true;o.jumps=0}else if(dy<0){o.y=q.y+q.h;o.vy=0}}}
-function damageEnemy(e){if(!e.alive)return;e.hp--;if(e.hp<=0){e.alive=false;coins+=5*coinBoost;floatText(e.x,e.y,'+'+(5*coinBoost));burst(e.x,e.y,'#ffbf57',13);sound(250,.08)}}
+function damageEnemy(e){if(!e.alive)return;e.hp--;if(e.hp<=0){e.alive=false;coins+=5*coinBoost;save();floatText(e.x,e.y,'+'+(5*coinBoost));burst(e.x,e.y,'#ffbf57',13);sound(250,.08)}}
 function update(){
  if(!active)return;frame++;const d=world;
  for(const m of d.moving){m.oldX=m.x;m.x=m.base+Math.sin(frame*.035+m.phase)*70}
@@ -134,5 +134,5 @@ function draw(){
  if(toastTime>0){ctx.fillStyle='#061322cc';ctx.beginPath();ctx.roundRect(W/2-145,85,290,43,12);ctx.fill();ctx.fillStyle='#ffe17a';ctx.textAlign='center';ctx.font='bold 16px sans-serif';ctx.fillText(toast,W/2,112);ctx.textAlign='left'}
  requestAnimationFrame(draw)
 }
-function loop(){update();requestAnimationFrame(loop)}loop();draw();currentUsername='Pirat';document.querySelector('#shopTop').style.display='block';panel('WILLKOMMEN!','<p>Spieler: <b>Pirat</b></p><p>🪙 '+coins+' Münzen</p>','<button id="playNow">ABENTEUER STARTEN ▶</button><button class="secondary" id="openShop">🛒 SHOP</button><button class="secondary" id="pickLevel">LEVEL AUSWÄHLEN</button>');document.querySelector('#playNow').onclick=()=>start(1);document.querySelector('#openShop').onclick=showShop;document.querySelector('#pickLevel').onclick=selectLevels;
+function loop(){update();requestAnimationFrame(loop)}loop();draw();document.querySelector('#shopTop').style.display='none';showAuth('login');
 })();</script></body></html>
