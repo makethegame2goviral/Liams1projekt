@@ -42,7 +42,7 @@ function makeLevel(n){
  for(let i=0;i<2+Math.floor(n/3);i++){let ex=620+i*(width-1100)/(2+Math.floor(n/3));foes.push({x:ex,y:ground-35,w:34,h:35,vx:(i%2?1:-1)*(1.1+diff*1.6),min:ex-90,max:ex+90,alive:true,hp:1})}
  for(let i=0;i<Math.floor(n/3)+1;i++){let mx=850+i*(width-1150)/(Math.floor(n/3)+1);moving.push({x:mx,y:ground-210-rand(0,70),w:115,h:18,base:mx,phase:rand(0,6),oldX:mx})}
  for(let i=0;i<12+n%5;i++){let lx=220+i*(width-470)/(11+n%5),ly=ground-55-(i%3)*70;loot.push({x:lx,y:ly,r:9,got:false,phase:rand(0,6)})}
- const boss=n%5===0?{x:width-680,y:ground-86,w:78,h:86,hp:3+Math.floor(n/5),max:3+Math.floor(n/5),dir:-1,alive:true,hit:0}:null;
+ const boss=null; // Bosse sind im ganzen Spiel deaktiviert
  const checkpointX=width*.52;plats.push({x:checkpointX-180,y:ground,w:360,h:130});for(let i=haz.length-1;i>=0;i--)if(Math.abs(haz[i].x-checkpointX)<185)haz.splice(i,1);for(let i=foes.length-1;i>=0;i--)if(Math.abs(foes[i].x-checkpointX)<150)foes.splice(i,1);
  return {width,ground,plats,haz,foes,moving,loot,goal:{x:width-135,y:ground-100,w:42,h:100},checkpoint:{x:checkpointX,active:false},boss,theme:Math.floor((n-1)/5)};
 }
