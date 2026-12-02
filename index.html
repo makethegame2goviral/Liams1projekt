@@ -103,7 +103,7 @@ function draw(){
  for(const m of d.moving){ctx.fillStyle='#d5a74e';ctx.fillRect(m.x,m.y,m.w,m.h);ctx.fillStyle='#fff0a8';ctx.fillRect(m.x,m.y,m.w,5);ctx.fillStyle='#81542d';for(let x=m.x+12;x<m.x+m.w;x+=25)ctx.fillRect(x,m.y+8,4,7)}
  for(const h of d.haz){if(h.type==='spike'){ctx.fillStyle='#eaf3ff';for(let x=0;x<h.w;x+=16){ctx.beginPath();ctx.moveTo(h.x+x,h.y+h.h);ctx.lineTo(h.x+x+8,h.y);ctx.lineTo(h.x+x+16,h.y+h.h);ctx.fill()}}else{ctx.save();ctx.translate(h.x+h.w/2,h.y+h.h/2+Math.sin(frame*.08+h.phase)*4);ctx.rotate(frame*.09);ctx.fillStyle='#b8c5d5';for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(-3,-19,6,38)}ctx.beginPath();ctx.arc(0,0,13,0,7);ctx.fillStyle='#59677b';ctx.fill();ctx.restore()}}
  // checkpoint flag
- ctx.fillStyle='#1d293b';ctx.fillRect(d.checkpoint.x-17,d.ground-13,34,13);ctx.fillStyle=d.checkpoint.active?'#4cff9a':'#e85a4e';ctx.fillRect(d.checkpoint.x-12,d.ground-20,24,7);ctx.fillStyle='#f6d35c';ctx.fillRect(d.checkpoint.x-3,d.ground-30,6,10);ctx.fillStyle='#fff0a8';ctx.fillRect(d.checkpoint.x-1,d.ground-28,2,5);
+ ctx.fillStyle='#f6d35c';ctx.fillRect(d.checkpoint.x-3,d.ground-92,6,92);ctx.fillStyle='#fff0a8';ctx.fillRect(d.checkpoint.x-2,d.ground-92,2,88);ctx.fillStyle=d.checkpoint.active?'#4cff9a':'#e85a4e';ctx.beginPath();ctx.moveTo(d.checkpoint.x+3,d.ground-90);ctx.lineTo(d.checkpoint.x+42,d.ground-78);ctx.lineTo(d.checkpoint.x+3,d.ground-64);ctx.closePath();ctx.fill();ctx.fillStyle='#1d293b';ctx.fillRect(d.checkpoint.x-13,d.ground-5,26,5);
  // coins
  for(const c of d.loot)if(!c.got){let y=c.y+Math.sin(c.phase)*5;ctx.fillStyle='#ffbf32';ctx.beginPath();ctx.ellipse(c.x,y,8,11,Math.sin(c.phase)*.2,0,7);ctx.fill();ctx.strokeStyle='#fff0a0';ctx.lineWidth=2;ctx.stroke()}
  // enemies
