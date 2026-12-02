@@ -44,7 +44,7 @@ function makeLevel(n){
  for(let i=0;i<12+n%5;i++){let lx=220+i*(width-470)/(11+n%5),ly=ground-55-(i%3)*70;loot.push({x:lx,y:ly,r:9,got:false,phase:rand(0,6)})}
  const boss=null; // Bosse sind im ganzen Spiel deaktiviert
  const checkpointX=width*.52;plats.push({x:checkpointX-180,y:ground,w:360,h:130});for(let i=haz.length-1;i>=0;i--)if(Math.abs(haz[i].x-checkpointX)<185)haz.splice(i,1);for(let i=foes.length-1;i>=0;i--)if(Math.abs(foes[i].x-checkpointX)<150)foes.splice(i,1);
- return {width,ground,plats,haz,foes,moving,loot,goal:{x:width-135,y:ground-100,w:42,h:100},checkpoint:{x:checkpointX,active:false},boss,theme:Math.floor((n-1)/5)};
+ return {width,ground,plats,haz,foes,moving,loot,goal:{x:width-135,y:ground-100,w:42,h:100},barrier:{x:width-52,y:ground-190,w:18,h:190},checkpoint:{x:checkpointX,active:false},boss,theme:Math.floor((n-1)/5)};
 }
 function resetPlayer(){p={x:65,y:world.ground-65,w:34,h:55,vx:0,vy:0,ground:false,face:1,attack:0,inv:0,jumps:0,dash:0,dashCool:0,spawn:65};}
 function start(n){clearInputs();level=clamp(n,1,25);world=makeLevel(level);resetPlayer();camera=0;shake=0;particles=[];floating=[];active=true;overlay.style.display='none';hud();sound(600,.12)}
@@ -68,8 +68,8 @@ function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 function burst(x,y,color,count=10){for(let i=0;i<count;i++)particles.push({x,y,vx:rand(-4,4),vy:rand(-5,2),life:rand(18,34),color,size:rand(2,6)})}
 function floatText(x,y,s){floating.push({x,y,s,life:55})}
 function hurt(){if(p.inv>0||!active)return;lives--;p.inv=100;p.vy=-8;p.vx=-p.face*5;shake=12;burst(p.x+16,p.y+20,'#ff6262',16);sound(130,.2,'sawtooth');hud();if(lives<=0){panel('OH NEIN!','<p>Der Weg war hart. Dein Checkpoint wartet auf dich!</p>','<button id="retry">NOCHMAL VERSUCHEN</button><button class="secondary" id="menu2">MENÜ</button>');document.querySelector('#retry').onclick=()=>{lives=3;start(level)};document.querySelector('#menu2').onclick=menu}}
-function moveX(o,dx){o.x+=dx;for(const q of [...world.plats,world.goal])if(hit(o,q)){if(dx>0)o.x=q.x-o.w;else if(dx<0)o.x=q.x+q.w}}
-function moveY(o,dy){o.y+=dy;o.ground=false;for(const q of [...world.plats,...world.moving])if(hit(o,q)){if(dy>0){o.y=q.y-o.h;o.vy=0;o.ground=true;o.jumps=0}else if(dy<0){o.y=q.y+q.h;o.vy=0}}}
+function moveX(o,dx){o.x+=dx;for(const q of [...world.plats,world.goal,world.barrier])if(hit(o,q)){if(dx>0)o.x=q.x-o.w;else if(dx<0)o.x=q.x+q.w}}
+function moveY(o,dy){o.y+=dy;o.ground=false;for(const q of [...world.plats,...world.moving,world.barrier])if(hit(o,q)){if(dy>0){o.y=q.y-o.h;o.vy=0;o.ground=true;o.jumps=0}else if(dy<0){o.y=q.y+q.h;o.vy=0}}}
 function damageEnemy(e){if(!e.alive)return;e.hp--;if(e.hp<=0){e.alive=false;coins+=5*coinBoost;save();floatText(e.x,e.y,'+'+(5*coinBoost));burst(e.x,e.y,'#ffbf57',13);sound(250,.08)}}
 function update(){
  if(!active)return;frame++;const d=world;
@@ -116,6 +116,8 @@ function draw(){
  for(const e of d.foes)if(e.alive){ctx.fillStyle='#713b80';ctx.beginPath();ctx.roundRect(e.x,e.y,e.w,e.h,10);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(e.x+8,e.y+9,6,7);ctx.fillRect(e.x+21,e.y+9,6,7);ctx.fillStyle='#192033';ctx.fillRect(e.x+10,e.y+11,3,4);ctx.fillRect(e.x+23,e.y+11,3,4)}
  // boss and health
  if(d.boss?.alive){let b=d.boss;ctx.fillStyle=b.hit>0?'#ff9b7c':'#78213e';ctx.beginPath();ctx.roundRect(b.x,b.y,b.w,b.h,16);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(b.x+13,b.y+18,13,11);ctx.fillRect(b.x+51,b.y+18,13,11);ctx.fillStyle='#161525';ctx.fillRect(b.x+17,b.y+21,5,7);ctx.fillRect(b.x+55,b.y+21,5,7);ctx.fillStyle='#151522';ctx.fillRect(b.x,b.y-17,b.w,8);ctx.fillStyle='#ff4e55';ctx.fillRect(b.x,b.y-17,b.w*b.hp/b.max,8);ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.fillText('BOSS',b.x+18,b.y-23)}
+ // stabile Barrikade direkt hinter der Zielflagge
+ ctx.fillStyle='#68452e';ctx.fillRect(d.barrier.x,d.barrier.y,d.barrier.w,d.barrier.h);ctx.fillStyle='#b77a42';ctx.fillRect(d.barrier.x-5,d.barrier.y+18,28,12);ctx.fillRect(d.barrier.x-5,d.barrier.y+72,28,12);ctx.fillRect(d.barrier.x-5,d.barrier.y+126,28,12);ctx.fillStyle='#e7c17a';ctx.fillRect(d.barrier.x+4,d.barrier.y+8,4,d.barrier.h-16);
  // goal
  ctx.fillStyle='#f8d45c';ctx.fillRect(d.goal.x,d.goal.y,8,d.goal.h);ctx.fillStyle='#f24f55';ctx.beginPath();ctx.moveTo(d.goal.x+8,d.goal.y);ctx.lineTo(d.goal.x+66,d.goal.y+17);ctx.lineTo(d.goal.x+8,d.goal.y+35);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 13px sans-serif';ctx.fillText('ZIEL',d.goal.x-5,d.goal.y-10);
  // hero, original stretchy pirate
