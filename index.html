@@ -37,10 +37,10 @@ let currentUser='';function save(){localStorage.gpCoins=coins;localStorage.gpUnl
 let lastHud='';function hud(){const value=level+'|'+lives+'|'+coins;if(value===lastHud)return;lastHud=value;document.querySelector('#levelLabel').textContent='LEVEL '+level+' / 25 · '+names[level-1].toUpperCase();document.querySelector('#stats').innerHTML='♥ '.repeat(lives)+'<br>🪙 '+coins}
 function makeLevel(n){
  const diff=(n-1)/24,ground=H*.78,width=2450+n*120,plats=[{x:0,y:ground,w:430,h:130},{x:width-370,y:ground,w:370,h:130}],haz=[],foes=[],moving=[],loot=[];
- let x=390;while(x<width-430){let gap=95+diff*65+rand(0,55),y=ground-(75+rand(0,95)+diff*40),w=120+rand(0,95);plats.push({x:x+gap,y,w,h:20});if(Math.random()<.45)plats.push({x:x+gap+rand(25,60),y:y-100-rand(0,30),w:80+rand(0,40),h:18});x+=gap+w+rand(100,155)}
- for(let i=0;i<5+n*.72;i++){let hx=340+i*(width-700)/(5+n*.72);haz.push({x:hx,y:ground-20,w:34+rand(0,24),h:20,type:i%3===0?'saw':'spike',phase:rand(0,6)})}
- for(let i=0;i<2+Math.floor(n/3);i++){let ex=620+i*(width-1100)/(2+Math.floor(n/3));foes.push({x:ex,y:ground-35,w:34,h:35,vx:(i%2?1:-1)*(1.1+diff*1.6),min:ex-90,max:ex+90,alive:true,hp:1})}
- for(let i=0;i<Math.floor(n/3)+1;i++){let mx=850+i*(width-1150)/(Math.floor(n/3)+1);moving.push({x:mx,y:ground-210-rand(0,70),w:115,h:18,base:mx,phase:rand(0,6),oldX:mx})}
+ let x=390;while(x<width-430){let gap=95+diff*78+rand(0,55+diff*18),y=ground-(75+rand(0,95)+diff*48),w=Math.max(92,120+rand(0,95)-diff*24);plats.push({x:x+gap,y,w,h:20});if(Math.random()<.35+diff*.25)plats.push({x:x+gap+rand(25,60),y:y-100-rand(0,30),w:Math.max(65,80+rand(0,40)-diff*15),h:18});x+=gap+w+rand(100,155+diff*30)}
+ const hazardCount=6+n*1.15;for(let i=0;i<hazardCount;i++){let hx=340+i*(width-700)/hazardCount;haz.push({x:hx,y:ground-20,w:36+rand(0,25)+diff*7,h:20,type:i%3===0?'saw':'spike',phase:rand(0,6)})}
+ const enemyCount=2+Math.floor(n/2);for(let i=0;i<enemyCount;i++){let ex=620+i*(width-1100)/enemyCount;foes.push({x:ex,y:ground-35,w:34,h:35,vx:(i%2?1:-1)*(1.25+diff*2.35),min:ex-90-diff*25,max:ex+90+diff*25,alive:true,hp:1})}
+ const movingCount=1+Math.floor(n/3);for(let i=0;i<movingCount;i++){let mx=850+i*(width-1150)/movingCount;moving.push({x:mx,y:ground-210-rand(0,70)-diff*20,w:Math.max(82,115-diff*24),h:18,base:mx,phase:rand(0,6),oldX:mx})}
  for(let i=0;i<12+n%5;i++){let lx=220+i*(width-470)/(11+n%5),ly=ground-55-(i%3)*70;loot.push({x:lx,y:ly,r:9,got:false,phase:rand(0,6)})}
  const boss=null; // Bosse sind im ganzen Spiel deaktiviert
  const checkpointX=width*.52;plats.push({x:checkpointX-180,y:ground,w:360,h:130});for(let i=haz.length-1;i>=0;i--)if(Math.abs(haz[i].x-checkpointX)<185)haz.splice(i,1);for(let i=foes.length-1;i>=0;i--)if(Math.abs(foes[i].x-checkpointX)<150)foes.splice(i,1);
