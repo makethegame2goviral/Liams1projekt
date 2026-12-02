@@ -67,7 +67,7 @@ function damageEnemy(e){if(!e.alive)return;e.hp--;if(e.hp<=0){e.alive=false;coin
 function update(){
  if(!active)return;frame++;const d=world;
  for(const m of d.moving){m.oldX=m.x;m.x=m.base+Math.sin(frame*.035+m.phase)*70}
- const q=p;const runSpeed=5.4;q.face=1;q.vx=runSpeed;
+ const q=p;const runSpeed=7.0;q.face=1;q.vx=runSpeed;
  if(pressed.jump){if(q.ground||q.jumps<2){q.vy=q.jumps===0?-12.6-level*.035:-10.8;q.jumps++;q.ground=false;burst(q.x+17,q.y+52,'#ffe17b',6);sound(q.jumps===1?510:700,.07)}} 
 
  q.vy=clamp(q.vy+.58,-20,15)
