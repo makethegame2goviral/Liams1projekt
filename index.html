@@ -81,7 +81,7 @@ function update(){
  for(const e of d.foes){if(!e.alive)continue;e.x+=e.vx;if(e.x<e.min||e.x>e.max)e.vx*=-1;if(hit(q,e)){if(q.vy>2&&q.y+q.h-e.y<22){damageEnemy(e);q.vy=-9}else hurt()}}
  for(const h of d.haz){let bob=h.type==='saw'?Math.sin(frame*.08+h.phase)*4:0;let r={x:h.x+5,y:h.y+5+bob,w:h.w-10,h:h.h-4};if(hit(q,r))hurt()}
  for(const c of d.loot){c.phase+=.08;if(!c.got&&Math.hypot(q.x+q.w/2-c.x,q.y+q.h/2-(c.y+Math.sin(c.phase)*5))<27){c.got=true;coins++;floatText(c.x,c.y,'+1');burst(c.x,c.y,'#ffe16a',8);sound(820,.045);save()}}
- if(!d.checkpoint.active&&q.x>d.checkpoint.x){d.checkpoint.active=true;q.spawn=d.checkpoint.x-17;toast='CHECKPOINT AKTIVIERT';toastTime=100;sound(650,.12)}
+ const flagHit={x:d.checkpoint.x+3,y:d.ground-110,w:39,h:28};if(!d.checkpoint.active&&hit(q,flagHit)){d.checkpoint.active=true;q.spawn=d.checkpoint.x-17;toast='CHECKPOINT AKTIVIERT';toastTime=100;sound(650,.12)}
  if(d.boss?.alive){let b=d.boss;b.x+=b.dir*(1.4+level*.025);if(b.x<d.width-880||b.x>d.width-400)b.dir*=-1;if(b.hit>0)b.hit--;if(hit(q,b)){if(q.vy>2&&q.y+q.h-b.y<24){b.hp--;b.hit=20;q.vy=-10;shake=8;burst(b.x+38,b.y,'#ff7855',18);sound(180,.13,'sawtooth')}else hurt()}if(b.hp<=0){b.alive=false;coins+=50;floatText(b.x,b.y,'BOSS +50');save()}}
  if(hit(q,d.goal)&&(!d.boss||!d.boss.alive))finish();
  camera+=(clamp(q.x-W*.36,0,d.width-W)-camera)*.12;
@@ -103,7 +103,7 @@ function draw(){
  for(const m of d.moving){ctx.fillStyle='#d5a74e';ctx.fillRect(m.x,m.y,m.w,m.h);ctx.fillStyle='#fff0a8';ctx.fillRect(m.x,m.y,m.w,5);ctx.fillStyle='#81542d';for(let x=m.x+12;x<m.x+m.w;x+=25)ctx.fillRect(x,m.y+8,4,7)}
  for(const h of d.haz){if(h.type==='spike'){ctx.fillStyle='#eaf3ff';for(let x=0;x<h.w;x+=16){ctx.beginPath();ctx.moveTo(h.x+x,h.y+h.h);ctx.lineTo(h.x+x+8,h.y);ctx.lineTo(h.x+x+16,h.y+h.h);ctx.fill()}}else{ctx.save();ctx.translate(h.x+h.w/2,h.y+h.h/2+Math.sin(frame*.08+h.phase)*4);ctx.rotate(frame*.09);ctx.fillStyle='#b8c5d5';for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(-3,-19,6,38)}ctx.beginPath();ctx.arc(0,0,13,0,7);ctx.fillStyle='#59677b';ctx.fill();ctx.restore()}}
  // checkpoint flag
- ctx.fillStyle='#f6d35c';ctx.fillRect(d.checkpoint.x-3,d.ground-92,6,92);ctx.fillStyle='#fff0a8';ctx.fillRect(d.checkpoint.x-2,d.ground-92,2,88);ctx.fillStyle=d.checkpoint.active?'#4cff9a':'#e85a4e';ctx.beginPath();ctx.moveTo(d.checkpoint.x+3,d.ground-90);ctx.lineTo(d.checkpoint.x+42,d.ground-78);ctx.lineTo(d.checkpoint.x+3,d.ground-64);ctx.closePath();ctx.fill();ctx.fillStyle='#1d293b';ctx.fillRect(d.checkpoint.x-13,d.ground-5,26,5);
+ ctx.fillStyle='#f6d35c';ctx.fillRect(d.checkpoint.x-3,d.ground-120,6,60);ctx.fillStyle='#fff0a8';ctx.fillRect(d.checkpoint.x-2,d.ground-120,2,58);ctx.fillStyle=d.checkpoint.active?'#4cff9a':'#e85a4e';ctx.beginPath();ctx.moveTo(d.checkpoint.x+3,d.ground-116);ctx.lineTo(d.checkpoint.x+42,d.ground-102);ctx.lineTo(d.checkpoint.x+3,d.ground-88);ctx.closePath();ctx.fill();
  // coins
  for(const c of d.loot)if(!c.got){let y=c.y+Math.sin(c.phase)*5;ctx.fillStyle='#ffbf32';ctx.beginPath();ctx.ellipse(c.x,y,8,11,Math.sin(c.phase)*.2,0,7);ctx.fill();ctx.strokeStyle='#fff0a0';ctx.lineWidth=2;ctx.stroke()}
  // enemies
