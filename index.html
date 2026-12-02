@@ -43,7 +43,7 @@ function makeLevel(n){
  for(let i=0;i<Math.floor(n/3)+1;i++){let mx=850+i*(width-1150)/(Math.floor(n/3)+1);moving.push({x:mx,y:ground-210-rand(0,70),w:115,h:18,base:mx,phase:rand(0,6),oldX:mx})}
  for(let i=0;i<12+n%5;i++){let lx=220+i*(width-470)/(11+n%5),ly=ground-55-(i%3)*70;loot.push({x:lx,y:ly,r:9,got:false,phase:rand(0,6)})}
  const boss=n%5===0?{x:width-680,y:ground-86,w:78,h:86,hp:3+Math.floor(n/5),max:3+Math.floor(n/5),dir:-1,alive:true,hit:0}:null;
- const checkpointX=width*.52;plats.push({x:checkpointX-95,y:ground,w:210,h:130});
+ const checkpointX=width*.52;plats.push({x:checkpointX-180,y:ground,w:360,h:130});for(let i=haz.length-1;i>=0;i--)if(Math.abs(haz[i].x-checkpointX)<185)haz.splice(i,1);for(let i=foes.length-1;i>=0;i--)if(Math.abs(foes[i].x-checkpointX)<150)foes.splice(i,1);
  return {width,ground,plats,haz,foes,moving,loot,goal:{x:width-135,y:ground-100,w:42,h:100},checkpoint:{x:checkpointX,active:false},boss,theme:Math.floor((n-1)/5)};
 }
 function resetPlayer(){p={x:65,y:world.ground-65,w:34,h:55,vx:0,vy:0,ground:false,face:1,attack:0,inv:0,jumps:0,dash:0,dashCool:0,spawn:65};}
@@ -77,11 +77,11 @@ function update(){
  for(const m of d.moving){let feet={x:q.x+3,y:q.y+q.h-3,w:q.w-6,h:7};if(hit(feet,m)&&q.vy===0)q.x+=m.x-m.oldX}
  if(q.inv>0)q.inv--;
 
- if(q.y>H+170){hurt();q.x=q.spawn;q.y=d.ground-95;q.vy=0}
+ if(q.y>H+170){hurt();q.x=q.spawn;q.y=d.ground-q.h;q.vy=0;q.ground=true;q.jumps=0}
  for(const e of d.foes){if(!e.alive)continue;e.x+=e.vx;if(e.x<e.min||e.x>e.max)e.vx*=-1;if(hit(q,e)){if(q.vy>2&&q.y+q.h-e.y<22){damageEnemy(e);q.vy=-9}else hurt()}}
  for(const h of d.haz){let bob=h.type==='saw'?Math.sin(frame*.08+h.phase)*4:0;let r={x:h.x+5,y:h.y+5+bob,w:h.w-10,h:h.h-4};if(hit(q,r))hurt()}
  for(const c of d.loot){c.phase+=.08;if(!c.got&&Math.hypot(q.x+q.w/2-c.x,q.y+q.h/2-(c.y+Math.sin(c.phase)*5))<27){c.got=true;coins++;floatText(c.x,c.y,'+1');burst(c.x,c.y,'#ffe16a',8);sound(820,.045);save()}}
- if(!d.checkpoint.active&&q.x>d.checkpoint.x){d.checkpoint.active=true;q.spawn=d.checkpoint.x;toast='CHECKPOINT AKTIVIERT';toastTime=100;sound(650,.12)}
+ if(!d.checkpoint.active&&q.x>d.checkpoint.x){d.checkpoint.active=true;q.spawn=d.checkpoint.x-17;toast='CHECKPOINT AKTIVIERT';toastTime=100;sound(650,.12)}
  if(d.boss?.alive){let b=d.boss;b.x+=b.dir*(1.4+level*.025);if(b.x<d.width-880||b.x>d.width-400)b.dir*=-1;if(b.hit>0)b.hit--;if(hit(q,b)){if(q.vy>2&&q.y+q.h-b.y<24){b.hp--;b.hit=20;q.vy=-10;shake=8;burst(b.x+38,b.y,'#ff7855',18);sound(180,.13,'sawtooth')}else hurt()}if(b.hp<=0){b.alive=false;coins+=50;floatText(b.x,b.y,'BOSS +50');save()}}
  if(hit(q,d.goal)&&(!d.boss||!d.boss.alive))finish();
  camera+=(clamp(q.x-W*.36,0,d.width-W)-camera)*.12;
