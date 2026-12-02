@@ -24,7 +24,7 @@ button{border:0;border-radius:13px;padding:13px 20px;background:linear-gradient(
 <div id="hint">AUTO-RUN · LEERTASTE / ⬆ SPRINGEN · ESC PAUSE</div>
 <script>
 (()=>{'use strict';
-document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});document.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)e.preventDefault()},{passive:false});
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d'),overlay=document.querySelector('#overlay'),box=document.querySelector('#box');
 let W=innerWidth,H=innerHeight,DPR=1,frame=0,camera=0,shake=0,world=null,p=null,active=false,coins=+(localStorage.gpCoins||0),unlocked=Math.max(1,+(localStorage.gpUnlocked||1)),best=+(localStorage.gpBest||0),level=1,lives=3,particles=[],floating=[],toast='',toastTime=0,audio=true,audioCtx=null;
 const keys={left:false,right:false,jump:false,attack:false,dash:false},pressed={jump:false,attack:false,dash:false};
