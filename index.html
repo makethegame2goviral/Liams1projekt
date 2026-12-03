@@ -87,7 +87,7 @@ function update(){
  q.vy=clamp(q.vy+.58,-20,15)
  moveX(q,q.vx);moveY(q,q.vy);
  // carry player with moving platform
- for(const m of d.moving){let feet={x:q.x+3,y:q.y+q.h-3,w:q.w-6,h:7};if(hit(feet,m)&&q.vy===0)q.x+=m.x-m.oldX}
+ for(const m of d.moving){const standingOnTop=Math.abs((q.y+q.h)-m.y)<5&&q.x+q.w>m.x+3&&q.x<m.x+m.w-3;if(standingOnTop&&q.vy===0)q.x+=m.x-m.oldX}
  if(q.inv>0)q.inv--;
 
  if(q.y>H+170){hurt();q.x=q.spawn;q.y=d.ground-q.h;q.vy=0;q.ground=true;q.jumps=0}
