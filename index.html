@@ -188,6 +188,46 @@ function draw(){
    ctx.fillStyle=character.id==='gear5'?'#fff':'#9a4e26';ctx.beginPath();ctx.ellipse(cx,cy+1,20,5,0,0,Math.PI*2);ctx.fill();
    ctx.fillStyle='#f7e7b0';ctx.fillRect(cx-19,cy,38,3);
   }
+  // Zusätzliche charaktertypische Details
+  ctx.save();
+  if(character.id==='luffy'){
+   // rote Weste, goldene Knöpfe und Narbe
+   ctx.strokeStyle='#7d241e';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx-7,cy+28);ctx.lineTo(cx-3,cy+42);ctx.moveTo(cx+7,cy+28);ctx.lineTo(cx+3,cy+42);ctx.stroke();
+   ctx.fillStyle='#ffd56a';for(let yy=31;yy<=40;yy+=4){ctx.beginPath();ctx.arc(cx+1,cy+yy,1,0,Math.PI*2);ctx.fill()}
+   ctx.strokeStyle='#9b443b';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(cx+facing*3,cy+15);ctx.lineTo(cx+facing*8,cy+17);ctx.stroke();
+   ctx.strokeStyle='#d5ad65';ctx.lineWidth=1;for(let x=-13;x<=13;x+=5){ctx.beginPath();ctx.moveTo(cx+x,cy-2);ctx.lineTo(cx+x+2,cy+1);ctx.stroke()}
+  }else if(character.id==='zoro'){
+   // drei kleine Ohrringe und Schwertgurte
+   ctx.strokeStyle='#e8d18c';ctx.lineWidth=1.4;for(let yy=15;yy<=19;yy+=2){ctx.beginPath();ctx.arc(cx-11,cy+yy,1.4,0,Math.PI*2);ctx.stroke()}
+   ctx.strokeStyle='#d9d4c3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-8,cy+27);ctx.lineTo(cx+8,cy+44);ctx.stroke();
+   ctx.strokeStyle='#253b35';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx-12,cy+30);ctx.lineTo(cx+10,cy+42);ctx.stroke();
+   ctx.fillStyle='#b8d49a';ctx.fillRect(cx-8,cy+3,16,2);
+  }else if(character.id==='sanji'){
+   // Anzugkragen, Krawatte und geschwungene Augenbraue
+   ctx.fillStyle='#f4ead1';ctx.beginPath();ctx.moveTo(cx-8,cy+25);ctx.lineTo(cx-2,cy+33);ctx.lineTo(cx-1,cy+27);ctx.closePath();ctx.fill();
+   ctx.beginPath();ctx.moveTo(cx+8,cy+25);ctx.lineTo(cx+2,cy+33);ctx.lineTo(cx+1,cy+27);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#b53d35';ctx.beginPath();ctx.moveTo(cx,cy+29);ctx.lineTo(cx-2,cy+33);ctx.lineTo(cx,cy+42);ctx.lineTo(cx+2,cy+33);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='#38251f';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx+facing*5,cy+8,4,.2,2.4);ctx.stroke();
+  }else if(character.id==='ace'){
+   // Halskette und markante Hut-Abzeichen
+   ctx.strokeStyle='#e8c66c';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy+29,8,.2,2.9);ctx.stroke();
+   ctx.fillStyle='#f6e5bb';ctx.beginPath();ctx.arc(cx-8,cy-4,2.2,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(cx+8,cy-4,2.2,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#a94b32';ctx.font='bold 5px sans-serif';ctx.fillText('☺',cx-2,cy-2);
+   ctx.fillStyle='#d5a45c';for(let x=-10;x<=10;x+=5){ctx.fillRect(cx+x,cy-1,1,4)}
+  }else if(character.id==='law'){
+   // gefleckter Hut, Mantelkragen und Brustsymbol
+   ctx.fillStyle='#343b50';for(let x=-8;x<=8;x+=8){for(let y=-2;y<=2;y+=4){ctx.beginPath();ctx.arc(cx+x,cy+y,1,0,Math.PI*2);ctx.fill()}}
+   ctx.fillStyle='#eee9d9';ctx.beginPath();ctx.moveTo(cx-11,cy+25);ctx.lineTo(cx-3,cy+35);ctx.lineTo(cx-7,cy+27);ctx.closePath();ctx.fill();
+   ctx.beginPath();ctx.moveTo(cx+11,cy+25);ctx.lineTo(cx+3,cy+35);ctx.lineTo(cx+7,cy+27);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#252d45';ctx.font='bold 6px sans-serif';ctx.fillText('＋',cx-2,cy+41);
+  }else if(character.id==='gear5'){
+   // weiße Wolken-Haarsträhnen, leuchtende Augen und Gürtel
+   ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx-10,cy+3,5,3.8,5.8);ctx.arc(cx+9,cy+1,6,4.1,6.1);ctx.stroke();
+   ctx.fillStyle='#dffaff';ctx.beginPath();ctx.arc(cx+facing*5,cy+12,2.5,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-10,cy+46);ctx.quadraticCurveTo(cx,cy+51,cx+11,cy+45);ctx.stroke();
+   ctx.fillStyle='#f3f0e8';ctx.beginPath();ctx.arc(cx-12,cy+24,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(cx+12,cy+25,4,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
   // Arm vorne und kleine Hand
   ctx.strokeStyle=skin;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(cx+facing*10,cy+30);ctx.lineTo(cx+facing*16,cy+39);ctx.stroke();
   ctx.fillStyle=skin;ctx.beginPath();ctx.arc(cx+facing*17,cy+40,3.2,0,Math.PI*2);ctx.fill();
